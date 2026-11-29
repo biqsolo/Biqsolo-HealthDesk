@@ -36,7 +36,7 @@ export default function RegisterPage() {
 
     if (error) return setError(error.message);
     if (data.session) {
-      router.push("/onboarding");
+      router.push("/dashboard");
       router.refresh();
     } else {
       setNotice("Account created. Check your email to confirm it, then sign in.");
