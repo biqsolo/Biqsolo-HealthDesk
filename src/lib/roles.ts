@@ -10,3 +10,8 @@ export const ROLE_LABELS: Record<string, string> = {
   accountant: "Accountant",
   records_officer: "Records Officer",
 };
+
+// Roles a Facility Administrator can assign (Super Administrator excluded)
+export const ASSIGNABLE_ROLES = Object.keys(ROLE_LABELS).filter(
+  (r) => r !== "super_admin"
+);
