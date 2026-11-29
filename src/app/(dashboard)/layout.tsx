@@ -1,9 +1,15 @@
 import { getCurrentMember } from "@/lib/auth";
 import { ROLE_LABELS } from "@/lib/roles";
 import { signOut } from "@/app/actions";
+import Nav, { type NavItem } from "@/components/Nav";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const { facility, role, fullName } = await getCurrentMember();
+  const { facility, role, fullName, permissions } = await getCurrentMember();
+
+  const items: NavItem[] = [{ href: "/dashboard", label: "Dashboard" }];
+  if (permissions.includes("staff.manage")) {
+    items.push({ href: "/staff", label: "Staff" });
+  }
 
   return (
     <div className="min-h-screen">
@@ -28,6 +34,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           </div>
         </div>
       </header>
+      <Nav items={items} />
       <main className="max-w-5xl mx-auto p-4">{children}</main>
     </div>
   );
