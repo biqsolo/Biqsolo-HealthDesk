@@ -8,7 +8,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   const items: NavItem[] = [{ href: "/dashboard", label: "Dashboard" }];
   if (permissions.includes("staff.manage")) {
-    items.push({ href: "/staff", label: "Staff" });
+    items.push({ href: "/dashboard/staff", label: "Staff" });
   }
 
   return (
